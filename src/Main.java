@@ -26,15 +26,31 @@ public class Main {
         System.out.println("Минимальная сумма трат за неделю составила " + minExpense + " рублей.");
         System.out.println("Максимальная сумма трат за неделю составила " + maxExpense + " рублей.");
         System.out.println("Задача3");
-        for (int expense : expenses) {
-            total += expense;
+        int[] expenses1 = {5000, 2000, 3500, 3000, 2500};
+        int totalExpenses = 0;
+
+        for (int expense1 : expenses) {
+            totalExpenses += expense1;
         }
-        double average = (double) total / expenses.length;
-        System.out.println("Средняя сумма трат за месяц составила " + average + " рублей.");
+        // Количество недель в месяце
+        int numberOfWeeks = 4;
+        double averageExpenses = (double) totalExpenses / numberOfWeeks;
+
+        System.out.printf("Средняя сумма трат за месяц составила %.2f рублей.%n", averageExpenses);
         System.out.println("Задача4");
-        char[] reverseFullName = { 'n', 'a', 'v', 'I', ' ', 'v', 'o', 'n', 'a', 'v', 'I'};
-        for (int i = reverseFullName.length - 1; i >= 0; i--) {
-            System.out.print(reverseFullName[i]);
+        char[] reverseFullName = { 'n', 'a', 'v', 'I', ' ', 'v', 'o', 'n', 'a', 'v', 'I' };
+
+        int left = 0;
+        int right = reverseFullName.length - 1;
+
+        while (left < right) {
+            char temp = reverseFullName[left];
+            reverseFullName[left] = reverseFullName[right];
+            reverseFullName[right] = temp;
+            left++;
+            right--;
+        }
+        System.out.println(new String(reverseFullName));
         }
     }
-}
+
